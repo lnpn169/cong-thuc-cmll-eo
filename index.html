@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMLL + EO Roux — 60 Công Thức</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            galaxy: {
+              bg: '#0b0e17',
+              card: '#131926',
+              border: 'rgba(255,255,255,0.08)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Nền Dark Galaxy với radial gradient dịu mắt */
+    body {
+      background-color: #0b0e17;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 58, 237, 0.24), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 10%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(192, 132, 252, 0.12), transparent 60%);
+      background-attachment: fixed;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Hiệu ứng Glassmorphism tinh tế */
+    .glass-card {
+      background: rgba(19, 25, 38, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--group-color, rgba(255,255,255,0.22));
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.04);
+    }
+
+    /* Hiệu ứng phát sáng nhẹ cho khối SVG EO */
+    .eo-cube-wrap {
+      background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.18), rgba(0, 0, 0, 0.45) 75%);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+    }
+
+    /* Chế độ Gọn (Desk Mat Print) */
+    body.compact-mode .case-verbal {
+      display: none !important;
+    }
+    body.compact-mode .case-card {
+      padding: 0.65rem !important;
+      gap: 0.5rem !important;
+    }
+    body.compact-mode .case-grid {
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+      gap: 0.65rem !important;
+    }
+    body.compact-mode .case-alg {
+      font-size: 0.72rem !important;
+      line-height: 1.35 !important;
+    }
+    body.compact-mode .group-header {
+      margin-bottom: 0.75rem !important;
+    }
+    body.compact-mode header.hero-bar {
+      padding-top: 0.85rem !important;
+      padding-bottom: 0.85rem !important;
+    }
+
+    /* Ẩn thanh cuộn ngang cho bộ lọc trên mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="compact-mode min-h-screen antialiased selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- Toast thông báo sao chép -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 backdrop-blur-md shadow-xl text-sm font-medium">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-text">Đã sao chép công thức!</span>
+    </div>
+  </div>
+
+  <!-- Thanh Header (cuộn bình thường trên mobile, sticky trên desktop) -->
+  <header class="hero-bar relative md:sticky md:top-0 z-40 border-b border-white/10 bg-[#0b0e17]/95 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+        <!-- Tiêu đề -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-500/25 to-violet-500/25 border border-white/15 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="6" height="6" rx="1" fill="#facc15"/>
+              <rect x="9" y="2" width="6" height="6" rx="1" fill="#2d3340"/>
+              <rect x="16" y="2" width="6" height="6" rx="1" fill="#facc15"/>
+              <rect x="2" y="9" width="6" height="6" rx="1" fill="#2d3340"/>
+              <rect x="9" y="9" width="6" height="6" rx="1" fill="#a855f7"/>
+              <rect x="16" y="9" width="6" height="6" rx="1" fill="#2d3340"/>
+              <rect x="2" y="16" width="6" height="6" rx="1" fill="#facc15"/>
+              <rect x="9" y="16" width="6" height="6" rx="1" fill="#2d3340"/>
+              <rect x="16" y="16" width="6" height="6" rx="1" fill="#facc15"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white flex flex-wrap items-center gap-2">
+              CMLL + EO Roux
+              <span class="text-[11px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-white/10 text-sky-300 border border-white/10">7 Cơ bản • 42 CMLL • 11 EO</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate">Dark Galaxy • Chuẩn Cong_thuc_CMLL_Roux.docx • Tiện in Desk Mat</p>
+          </div>
+        </div>
+
+        <!-- Tìm kiếm & Nút chế độ -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto">
+          <!-- Ô tìm kiếm (full-width trên mobile) -->
+          <div class="relative w-full sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Tìm STT (1-42), nhóm, alg..."
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/20 transition"
+            />
+          </div>
+
+          <!-- 2 nút điều khiển chia đều 2 cột trên mobile -->
+          <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
+            <button
+              id="toggle-verbal-btn"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+              title="Ẩn hoặc hiện phần đọc bằng lời trên tất cả các thẻ"
+            >
+              <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              <span id="toggle-verbal-label">Ẩn đọc lời</span>
+            </button>
+
+            <button
+              id="toggle-compact-btn"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-violet-600/85 to-sky-600/85 hover:from-violet-500 hover:to-sky-500 border border-white/15 text-white flex items-center justify-center gap-1.5 shadow-lg shadow-sky-900/20 transition cursor-pointer whitespace-nowrap"
+              title="Chuyển sang chế độ gọn để in ấn hoặc chụp màn hình dán vào Canva"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+              <span id="toggle-compact-label">Chế độ Đầy đủ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 TAB LỚN RIÊNG BIỆT: CMLL và EO (11) -->
+      <div class="grid grid-cols-2 gap-2.5 mt-3" role="tablist" aria-label="Chọn mục CMLL hoặc EO">
+        <button type="button" role="tab" data-view="cmll" class="view-tab py-2.5 px-4 rounded-xl text-sm font-bold border transition-all cursor-pointer flex items-center justify-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span>CMLL (49)</button>
+        <button type="button" role="tab" data-view="eo" class="view-tab py-2.5 px-4 rounded-xl text-sm font-bold border transition-all cursor-pointer flex items-center justify-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-400"></span>EO (11)</button>
+      </div>
+
+      <!-- Thanh lọc nhóm CMLL (chỉ hiện ở tab CMLL) -->
+      <nav id="filter-bar" class="flex items-center gap-2 mt-3.5 overflow-x-auto no-scrollbar pb-1" aria-label="Lọc theo nhóm CMLL">
+        <!-- JS sẽ render các nút lọc tại đây -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Thông tin nhanh khi không có kết quả tìm kiếm -->
+    <div id="empty-state" class="hidden py-20 text-center">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/5 border border-white/10 text-slate-400 mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <h2 class="text-lg font-semibold text-white">Không tìm thấy công thức phù hợp</h2>
+      <p class="text-sm text-slate-400 mt-1">Thử tìm theo số thứ tự, tên nhóm (Cơ bản, O, H, Pi, U, T, Sune, Anti-Sune, L) hoặc ký hiệu như <span class="font-mono text-sky-300">R U R'</span> / <span class="font-mono text-purple-300">M' U'</span>.</p>
+    </div>
+
+    <!-- Container chứa nội dung CMLL hoặc EO -->
+    <div id="groups-container" class="space-y-10"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 mt-10 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>Nguồn dữ liệu: 42 công thức CMLL &amp; 11 công thức EO (LSE) chuẩn theo <span class="text-slate-300">Cong_thuc_CMLL_Roux.docx</span></p>
+      <p class="mt-1">Mẹo: Nhấn nút <strong class="text-slate-300">Chế độ Gọn</strong> để thu gọn khoảng cách, dễ chụp màn hình dán vào thiết kế Desk Mat trên Canva.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nhóm CMLL Cơ bản (7 công thức từ 3 ảnh bạn gửi) — đặt ngay đầu khu vực CMLL
+    const BASIC_CMLL_GROUP = {
+      id: 'Basic',
+      name: 'CMLL Cơ bản',
+      color: '#38bdf8',
+      desc: '7 công thức nền tảng dễ nhớ cho người mới Roux (từ 3 ảnh bạn gửi)',
+      pattern: {
+        top: [0,0,1, 0,0,0, 0,0,1],
+        sides: { t:[1,0,0], r:[0,0,0], b:[1,0,0], l:[0,0,0] }
+      },
+      cases: [
+        {
+          id: 'CB1',
+          alg: "R U R' U' R' F R F'",
+          verbal: "Phải – Trên – Phải ngược – Trên ngược – Phải ngược – Trước – Phải – Trước ngược",
+          top: ['#2d3340','#2d3340','#facc15', '#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#facc15'],
+          sides: { t:['#facc15','#2d3340','#2d3340'], r:['#2d3340','#2d3340','#2d3340'], b:['#facc15','#2d3340','#2d3340'], l:['#2d3340','#2d3340','#2d3340'] }
+        },
+        {
+          id: 'CB2',
+          alg: "F R U' R' U' R U R' F'",
+          verbal: "Trước – Phải – Trên ngược – Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trước ngược",
+          top: ['#facc15','#2d3340','#2d3340', '#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#facc15'],
+          sides: { t:['#2d3340','#2d3340','#2d3340'], r:['#facc15','#2d3340','#2d3340'], b:['#facc15','#2d3340','#2d3340'], l:['#2d3340','#2d3340','#2d3340'] }
+        },
+        {
+          id: 'CB3',
+          alg: "R U R' U R U2' R'",
+          verbal: "Phải – Trên – Phải ngược – Trên – Phải – Trên 180° ngược – Phải ngược",
+          top: ['#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#2d3340'],
+          sides: { t:['#facc15','#2d3340','#2d3340'], r:['#facc15','#2d3340','#2d3340'], b:['#2d3340','#2d3340','#facc15'], l:['#2d3340','#2d3340','#2d3340'] }
+        },
+        {
+          id: 'CB4',
+          alg: "R' U' R U' R' U2 R",
+          verbal: "Phải ngược – Trên ngược – Phải – Trên ngược – Phải ngược – Trên 180° – Phải",
+          top: ['#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#2d3340'],
+          sides: { t:['#2d3340','#2d3340','#facc15'], r:['#2d3340','#2d3340','#facc15'], b:['#2d3340','#2d3340','#2d3340'], l:['#facc15','#2d3340','#2d3340'] }
+        },
+        {
+          id: 'CB5',
+          alg: "F R U R' U' F'",
+          verbal: "Trước – Phải – Trên – Phải ngược – Trên ngược – Trước ngược",
+          top: ['#2d3340','#2d3340','#facc15', '#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#facc15'],
+          sides: { t:['#2d3340','#2d3340','#2d3340'], r:['#2d3340','#2d3340','#2d3340'], b:['#2d3340','#2d3340','#2d3340'], l:['#facc15','#2d3340','#facc15'] }
+        },
+        {
+          id: 'CB6',
+          alg: "F (R U R' U')² F'",
+          verbal: "Trước – (Phải – Trên – Phải ngược – Trên ngược) × 2 – Trước ngược",
+          top: ['#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#2d3340'],
+          sides: { t:['#2d3340','#2d3340','#facc15'], r:['#2d3340','#2d3340','#2d3340'], b:['#2d3340','#2d3340','#facc15'], l:['#facc15','#2d3340','#facc15'] }
+        },
+        {
+          id: 'CB7',
+          alg: "F (R U R' U')³ F'",
+          verbal: "Trước – (Phải – Trên – Phải ngược – Trên ngược) × 3 – Trước ngược",
+          top: ['#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#2d3340', '#2d3340','#2d3340','#2d3340'],
+          sides: { t:['#facc15','#2d3340','#facc15'], r:['#2d3340','#2d3340','#2d3340'], b:['#facc15','#2d3340','#facc15'], l:['#2d3340','#2d3340','#2d3340'] }
+        }
+      ]
+    };
+
+    // Dữ liệu 8 nhóm CMLL chuẩn theo file Cong_thuc_CMLL_Roux.docx
+    const CMLL_GROUPS = [
+      {
+        id: 'O',
+        name: 'Nhóm O',
+        color: '#38bdf8',
+        desc: '4 góc đều hướng mặt vàng lên trên',
+        pattern: {
+          top: [1,0,1, 0,0,0, 1,0,1],
+          sides: { t:[0,0,0], r:[0,0,0], b:[0,0,0], l:[0,0,0] }
+        },
+        cases: [
+          {
+            id: 1,
+            alg: "R U R' F' R U R' U' R' F R2 U' R'",
+            verbal: "Phải – Trên – Phải ngược – Trước ngược – Phải – Trên – Phải ngược – Trên ngược – Phải ngược – Trước – Phải 180° – Trên ngược – Phải ngược",
+            top: ['#facc15','#2d3340','#facc15', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#ef4444','#2d3340','#3b82f6'], r:['#f97316','#2d3340','#ef4444'], b:['#f97316','#2d3340','#3b82f6'], l:['#22c55e','#2d3340','#22c55e'] }
+          },
+          {
+            id: 2,
+            alg: "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+            verbal: "Trước – Phải – Trên ngược – Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trước ngược – Phải – Trên – Phải ngược – Trên ngược – Phải ngược – Trước – Phải – Trước ngược",
+            top: ['#facc15','#2d3340','#facc15', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#3b82f6','#2d3340','#22c55e'], r:['#ef4444','#2d3340','#f97316'], b:['#3b82f6','#2d3340','#22c55e'], l:['#ef4444','#2d3340','#f97316'] }
+          }
+        ]
+      },
+      {
+        id: 'H',
+        name: 'Nhóm H',
+        color: '#f472b6',
+        desc: '2 cặp góc vàng đối diện trước/sau',
+        pattern: {
+          top: [0,0,0, 0,0,0, 0,0,0],
+          sides: { t:[1,0,1], r:[0,0,0], b:[1,0,1], l:[0,0,0] }
+        },
+        cases: [
+          {
+            id: 3,
+            alg: "U R U R' U R U' R' U R U2 R'",
+            verbal: "Trên – Phải – Trên – Phải ngược – Trên – Phải – Trên ngược – Phải ngược – Trên – Phải – Trên 180° – Phải ngược",
+            top: ['#22c55e','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#3b82f6'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#ef4444','#2d3340','#f97316'], b:['#facc15','#2d3340','#facc15'], l:['#ef4444','#2d3340','#f97316'] }
+          },
+          {
+            id: 4,
+            alg: "F R U R' U' R U R' U' R U R' U' F'",
+            verbal: "Trước – Phải – Trên – Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trên ngược – Trước ngược",
+            top: ['#22c55e','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#3b82f6'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#f97316','#2d3340','#f97316'], b:['#facc15','#2d3340','#facc15'], l:['#ef4444','#2d3340','#ef4444'] }
+          },
+          {
+            id: 5,
+            alg: "R' F2 D R2 U R2 D' F2 R",
+            verbal: "Phải ngược – Trước 180° – Dưới – Phải 180° – Trên – Phải 180° – Dưới ngược – Trước 180° – Phải",
+            top: ['#22c55e','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#f97316'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#3b82f6','#2d3340','#22c55e'], b:['#facc15','#2d3340','#facc15'], l:['#ef4444','#2d3340','#ef4444'] }
+          },
+          {
+            id: 6,
+            alg: "U2 r U' r2 D' r U' r' D r2 U r'",
+            verbal: "Trên 180° – Phải 2 lớp (r) – Trên ngược – Phải 2 lớp (r) 180° – Dưới ngược – Phải 2 lớp (r) – Trên ngược – Phải 2 lớp (r) ngược – Dưới – Phải 2 lớp (r) 180° – Trên – Phải 2 lớp (r) ngược",
+            top: ['#f97316','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#3b82f6'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#22c55e','#2d3340','#f97316'], b:['#facc15','#2d3340','#facc15'], l:['#22c55e','#2d3340','#ef4444'] }
+          }
+        ]
+      },
+      {
+        id: 'Pi',
+        name: 'Nhóm Pi',
+        color: '#a78bfa',
+        desc: '2 vàng bên trái + 2 vàng trước/sau phải',
+        pattern: {
+          top: [0,0,0, 0,0,0, 0,0,0],
+          sides: { t:[0,0,1], r:[0,0,0], b:[0,0,1], l:[1,0,1] }
+        },
+        cases: [
+          {
+            id: 7,
+            alg: "R U2 R2' U' R2 U' R2' U2 R",
+            verbal: "Phải – Trên 180° – Phải 180° ngược – Trên ngược – Phải 180° – Trên ngược – Phải 180° ngược – Trên 180° – Phải",
+            top: ['#22c55e','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#ef4444'],
+            sides: { t:['#f97316','#2d3340','#facc15'], r:['#22c55e','#2d3340','#3b82f6'], b:['#f97316','#2d3340','#facc15'], l:['#facc15','#2d3340','#facc15'] }
+          },
+          {
+            id: 8,
+            alg: "U F R' F' R U2 R U' R' U R U2 R'",
+            verbal: "Trên – Trước – Phải ngược – Trước ngược – Phải – Trên 180° – Phải – Trên ngược – Phải ngược – Trên – Phải – Trên 180° – Phải ngược",
+            top: ['#f97316','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#f97316'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#ef4444','#2d3340','#22c55e'], b:['#ef4444','#2d3340','#facc15'], l:['#facc15','#2d3340','#facc15'] }
+          },
+          {
+            id: 9,
+            alg: "U' R' F R U F U' R U R' U' F'",
+            verbal: "Trên ngược – Phải ngược – Trước – Phải – Trên – Trước – Trên ngược – Phải – Trên – Phải ngược – Trên ngược – Trước ngược",
+            top: ['#f97316','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#ef4444','#2d3340','#f97316'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#22c55e','#2d3340','#22c55e'], b:['#3b82f6','#2d3340','#facc15'], l:['#facc15','#2d3340','#facc15'] }
+          },
+          {
+            id: 10,
+            alg: "R U2 R' U' R U' R' U2 R' F R F'",
+            verbal: "Phải – Trên 180° – Phải ngược – Trên ngược – Phải – Trên ngược – Phải ngược – Trên 180° – Phải ngược – Trước – Phải – Trước ngược",
+            top: ['#f97316','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#ef4444'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#f97316','#2d3340','#3b82f6'], b:['#ef4444','#2d3340','#facc15'], l:['#facc15','#2d3340','#facc15'] }
+          },
+          {
+            id: 11,
+            alg: "U' r U' r2 D' r U r' D r2 U r'",
+            verbal: "Trên ngược – Phải 2 lớp (r) – Trên ngược – Phải 2 lớp (r) 180° – Dưới ngược – Phải 2 lớp (r) – Trên – Phải 2 lớp (r) ngược – Dưới – Phải 2 lớp (r) 180° – Trên – Phải 2 lớp (r) ngược",
+            top: ['#22c55e','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#3b82f6'],
+            sides: { t:['#f97316','#2d3340','#facc15'], r:['#ef4444','#2d3340','#f97316'], b:['#ef4444','#2d3340','#facc15'], l:['#facc15','#2d3340','#facc15'] }
+          },
+          {
+            id: 12,
+            alg: "U' R' U' R' F R F' R U' R' U2 R",
+            verbal: "Trên ngược – Phải ngược – Trên ngược – Phải ngược – Trước – Phải – Trước ngược – Phải – Trên ngược – Phải ngược – Trên 180° – Phải",
+            top: ['#22c55e','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#ef4444'],
+            sides: { t:['#f97316','#2d3340','#facc15'], r:['#3b82f6','#2d3340','#3b82f6'], b:['#ef4444','#2d3340','#facc15'], l:['#facc15','#2d3340','#facc15'] }
+          }
+        ]
+      },
+      {
+        id: 'U',
+        name: 'Nhóm U',
+        color: '#34d399',
+        desc: '2 vàng ở mặt trước + 2 vàng ở mặt sau (headlights)',
+        pattern: {
+          top: [0,0,0, 0,0,0, 1,0,1],
+          sides: { t:[1,0,1], r:[0,0,0], b:[0,0,0], l:[0,0,0] }
+        },
+        cases: [
+          {
+            id: 13,
+            alg: "U2 R2 D R' U2 R D' R' U2 R'",
+            verbal: "Trên 180° – Phải 180° – Dưới – Phải ngược – Trên 180° – Phải – Dưới ngược – Phải ngược – Trên 180° – Phải ngược",
+            top: ['#3b82f6','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#22c55e','#2d3340','#f97316'], b:['#ef4444','#2d3340','#22c55e'], l:['#f97316','#2d3340','#3b82f6'] }
+          },
+          {
+            id: 14,
+            alg: "R2 D' R U2 R' D R U2 R",
+            verbal: "Phải 180° – Dưới ngược – Phải – Trên 180° – Phải ngược – Dưới – Phải – Trên 180° – Phải",
+            top: ['#ef4444','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#f97316','#2d3340','#22c55e'], b:['#3b82f6','#2d3340','#ef4444'], l:['#3b82f6','#2d3340','#f97316'] }
+          },
+          {
+            id: 15,
+            alg: "R2 F U' F U F2 R2 U' R' F R",
+            verbal: "Phải 180° – Trước – Trên ngược – Trước – Trên – Trước 180° – Phải 180° – Trên ngược – Phải ngược – Trước – Phải",
+            top: ['#f97316','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#22c55e','#2d3340','#ef4444'], b:['#3b82f6','#2d3340','#3b82f6'], l:['#22c55e','#2d3340','#f97316'] }
+          },
+          {
+            id: 16,
+            alg: "U' F R2 D R' U R D' R2 U' F'",
+            verbal: "Trên ngược – Trước – Phải 180° – Dưới – Phải ngược – Trên – Phải – Dưới ngược – Phải 180° – Trên ngược – Trước ngược",
+            top: ['#22c55e','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#f97316','#2d3340','#ef4444'], b:['#3b82f6','#2d3340','#3b82f6'], l:['#ef4444','#2d3340','#f97316'] }
+          },
+          {
+            id: 17,
+            alg: "U2 r U' r' U r' D' r U' r' D r",
+            verbal: "Trên 180° – Phải 2 lớp (r) – Trên ngược – Phải 2 lớp (r) ngược – Trên – Phải 2 lớp (r) ngược – Dưới ngược – Phải 2 lớp (r) – Trên ngược – Phải 2 lớp (r) ngược – Dưới – Phải 2 lớp (r)",
+            top: ['#f97316','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#22c55e','#2d3340','#3b82f6'], b:['#ef4444','#2d3340','#f97316'], l:['#22c55e','#2d3340','#3b82f6'] }
+          },
+          {
+            id: 18,
+            alg: "U' F R U R' U' F'",
+            verbal: "Trên ngược – Trước – Phải – Trên – Phải ngược – Trên ngược – Trước ngược",
+            top: ['#ef4444','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#facc15'], r:['#22c55e','#2d3340','#f97316'], b:['#3b82f6','#2d3340','#22c55e'], l:['#3b82f6','#2d3340','#f97316'] }
+          }
+        ]
+      },
+      {
+        id: 'T',
+        name: 'Nhóm T',
+        color: '#fbbf24',
+        desc: '2 vàng ở mặt trước + 2 vàng chĩa hai bên trái/phải',
+        pattern: {
+          top: [0,0,0, 0,0,0, 1,0,1],
+          sides: { t:[0,0,0], r:[1,0,0], b:[0,0,0], l:[1,0,0] }
+        },
+        cases: [
+          {
+            id: 19,
+            alg: "U' R U R' U' R' F R F'",
+            verbal: "Trên ngược – Phải – Trên – Phải ngược – Trên ngược – Phải ngược – Trước – Phải – Trước ngược",
+            top: ['#ef4444','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#22c55e','#2d3340','#f97316'], r:['#facc15','#2d3340','#f97316'], b:['#ef4444','#2d3340','#22c55e'], l:['#facc15','#2d3340','#3b82f6'] }
+          },
+          {
+            id: 20,
+            alg: "U L' U' L U L F' L' F",
+            verbal: "Trên – Trái ngược – Trên ngược – Trái – Trên – Trái – Trước ngược – Trái ngược – Trước",
+            top: ['#3b82f6','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#ef4444','#2d3340','#22c55e'], r:['#facc15','#2d3340','#3b82f6'], b:['#22c55e','#2d3340','#f97316'], l:['#facc15','#2d3340','#ef4444'] }
+          },
+          {
+            id: 21,
+            alg: "F R' F R2 U' R' U' R U R' F2",
+            verbal: "Trước – Phải ngược – Trước – Phải 180° – Trên ngược – Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trước 180°",
+            top: ['#f97316','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#3b82f6','#2d3340','#22c55e'], r:['#facc15','#2d3340','#22c55e'], b:['#ef4444','#2d3340','#ef4444'], l:['#facc15','#2d3340','#3b82f6'] }
+          },
+          {
+            id: 22,
+            alg: "r' U r U2 R2 F R F' R",
+            verbal: "Phải 2 lớp (r) ngược – Trên – Phải 2 lớp (r) – Trên 180° – Phải 180° – Trước – Phải – Trước ngược – Phải",
+            top: ['#f97316','#2d3340','#ef4444', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#3b82f6','#2d3340','#3b82f6'], r:['#facc15','#2d3340','#f97316'], b:['#22c55e','#2d3340','#22c55e'], l:['#facc15','#2d3340','#ef4444'] }
+          },
+          {
+            id: 23,
+            alg: "r' D' r U r' D r U' r U r'",
+            verbal: "Phải 2 lớp (r) ngược – Dưới ngược – Phải 2 lớp (r) – Trên – Phải 2 lớp (r) ngược – Dưới – Phải 2 lớp (r) – Trên ngược – Phải 2 lớp (r) – Trên – Phải 2 lớp (r) ngược",
+            top: ['#3b82f6','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#ef4444','#2d3340','#f97316'], r:['#facc15','#2d3340','#22c55e'], b:['#f97316','#2d3340','#ef4444'], l:['#facc15','#2d3340','#22c55e'] }
+          },
+          {
+            id: 24,
+            alg: "U2 r2 D' r U r' D r2 U' r' U' r",
+            verbal: "Trên 180° – Phải 2 lớp (r) 180° – Dưới ngược – Phải 2 lớp (r) – Trên – Phải 2 lớp (r) ngược – Dưới – Phải 2 lớp (r) 180° – Trên ngược – Phải 2 lớp (r) ngược – Trên ngược – Phải 2 lớp (r)",
+            top: ['#3b82f6','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#facc15'],
+            sides: { t:['#ef4444','#2d3340','#ef4444'], r:['#facc15','#2d3340','#f97316'], b:['#3b82f6','#2d3340','#22c55e'], l:['#facc15','#2d3340','#f97316'] }
+          }
+        ]
+      },
+      {
+        id: 'Sune',
+        name: 'Nhóm Sune',
+        color: '#fb923c',
+        desc: '1 góc vàng mặt trên (dưới-phải)',
+        pattern: {
+          top: [0,0,0, 0,0,0, 0,0,1],
+          sides: { t:[1,0,0], r:[1,0,0], b:[0,0,0], l:[0,0,1] }
+        },
+        cases: [
+          {
+            id: 25,
+            alg: "U R U R' U R U2 R'",
+            verbal: "Trên – Phải – Trên – Phải ngược – Trên – Phải – Trên 180° – Phải ngược",
+            top: ['#3b82f6','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#ef4444','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#22c55e'], r:['#facc15','#2d3340','#22c55e'], b:['#3b82f6','#2d3340','#ef4444'], l:['#f97316','#2d3340','#facc15'] }
+          },
+          {
+            id: 26,
+            alg: "U r' F2 r U2 r U' r' F",
+            verbal: "Trên – Phải 2 lớp (r) ngược – Trước 180° – Phải 2 lớp (r) – Trên 180° – Phải 2 lớp (r) – Trên ngược – Phải 2 lớp (r) ngược – Trước",
+            top: ['#3b82f6','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#f97316','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#ef4444'], r:['#facc15','#2d3340','#ef4444'], b:['#22c55e','#2d3340','#3b82f6'], l:['#f97316','#2d3340','#facc15'] }
+          },
+          {
+            id: 27,
+            alg: "U F R' F' R U2 R U2 R'",
+            verbal: "Trên – Trước – Phải ngược – Trước ngược – Phải – Trên 180° – Phải – Trên 180° – Phải ngược",
+            top: ['#22c55e','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#22c55e'], r:['#facc15','#2d3340','#ef4444'], b:['#f97316','#2d3340','#3b82f6'], l:['#ef4444','#2d3340','#facc15'] }
+          },
+          {
+            id: 28,
+            alg: "U R U R' U' R' F R F' R U R' U R U2 R'",
+            verbal: "Trên – Phải – Trên – Phải ngược – Trên ngược – Phải ngược – Trước – Phải – Trước ngược – Phải – Trên – Phải ngược – Trên – Phải – Trên 180° – Phải ngược",
+            top: ['#ef4444','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#22c55e'], r:['#facc15','#2d3340','#3b82f6'], b:['#ef4444','#2d3340','#f97316'], l:['#3b82f6','#2d3340','#facc15'] }
+          },
+          {
+            id: 29,
+            alg: "U' R U R' U R' F R F' R U2 R'",
+            verbal: "Trên ngược – Phải – Trên – Phải ngược – Trên – Phải ngược – Trước – Phải – Trước ngược – Phải – Trên 180° – Phải ngược",
+            top: ['#ef4444','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#ef4444'], r:['#facc15','#2d3340','#f97316'], b:['#f97316','#2d3340','#22c55e'], l:['#3b82f6','#2d3340','#facc15'] }
+          },
+          {
+            id: 30,
+            alg: "U R U' L' U R' U' L",
+            verbal: "Trên – Phải – Trên ngược – Trái ngược – Trên – Phải ngược – Trên ngược – Trái",
+            top: ['#3b82f6','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#facc15'],
+            sides: { t:['#facc15','#2d3340','#22c55e'], r:['#facc15','#2d3340','#ef4444'], b:['#ef4444','#2d3340','#3b82f6'], l:['#f97316','#2d3340','#facc15'] }
+          }
+        ]
+      },
+      {
+        id: 'Anti-Sune',
+        name: 'Nhóm Anti-Sune',
+        color: '#f87171',
+        desc: '1 góc vàng mặt trên (dưới-trái)',
+        pattern: {
+          top: [0,0,0, 0,0,0, 1,0,0],
+          sides: { t:[0,0,1], r:[0,0,1], b:[0,0,0], l:[1,0,0] }
+        },
+        cases: [
+          {
+            id: 31,
+            alg: "U R' U' R U' R' U2 R",
+            verbal: "Trên – Phải ngược – Trên ngược – Phải – Trên ngược – Phải ngược – Trên 180° – Phải",
+            top: ['#f97316','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#ef4444'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#f97316','#2d3340','#facc15'], b:['#ef4444','#2d3340','#22c55e'], l:['#facc15','#2d3340','#3b82f6'] }
+          },
+          {
+            id: 32,
+            alg: "U' R2 D R' U R D' R' U R' U' R U' R'",
+            verbal: "Trên ngược – Phải 180° – Dưới – Phải ngược – Trên – Phải – Dưới ngược – Phải ngược – Trên – Phải ngược – Trên ngược – Phải – Trên ngược – Phải ngược",
+            top: ['#ef4444','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#22c55e'],
+            sides: { t:['#22c55e','#2d3340','#facc15'], r:['#3b82f6','#2d3340','#facc15'], b:['#ef4444','#2d3340','#f97316'], l:['#facc15','#2d3340','#3b82f6'] }
+          },
+          {
+            id: 33,
+            alg: "U' F' r U r' U2 r' F2 r",
+            verbal: "Trên ngược – Trước ngược – Phải 2 lớp (r) – Trên – Phải 2 lớp (r) ngược – Trên 180° – Phải 2 lớp (r) ngược – Trước 180° – Phải 2 lớp (r)",
+            top: ['#ef4444','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#3b82f6'],
+            sides: { t:['#22c55e','#2d3340','#facc15'], r:['#f97316','#2d3340','#facc15'], b:['#3b82f6','#2d3340','#ef4444'], l:['#facc15','#2d3340','#f97316'] }
+          },
+          {
+            id: 34,
+            alg: "U' R U2 R' U2 R' F R F'",
+            verbal: "Trên ngược – Phải – Trên 180° – Phải ngược – Trên 180° – Phải ngược – Trước – Phải – Trước ngược",
+            top: ['#22c55e','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#ef4444'],
+            sides: { t:['#f97316','#2d3340','#facc15'], r:['#ef4444','#2d3340','#facc15'], b:['#3b82f6','#2d3340','#22c55e'], l:['#facc15','#2d3340','#f97316'] }
+          },
+          {
+            id: 35,
+            alg: "U' R' F R F' r U r'",
+            verbal: "Trên ngược – Phải ngược – Trước – Phải – Trước ngược – Phải 2 lớp (r) – Trên – Phải 2 lớp (r) ngược",
+            top: ['#ef4444','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#22c55e'],
+            sides: { t:['#22c55e','#2d3340','#facc15'], r:['#ef4444','#2d3340','#facc15'], b:['#3b82f6','#2d3340','#f97316'], l:['#facc15','#2d3340','#f97316'] }
+          },
+          {
+            id: 36,
+            alg: "R' U' R U' R' U R' F R F' U R",
+            verbal: "Phải ngược – Trên ngược – Phải – Trên ngược – Phải ngược – Trên – Phải ngược – Trước – Phải – Trước ngược – Trên – Phải",
+            top: ['#f97316','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#facc15','#2d3340','#ef4444'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#ef4444','#2d3340','#facc15'], b:['#f97316','#2d3340','#22c55e'], l:['#facc15','#2d3340','#22c55e'] }
+          }
+        ]
+      },
+      {
+        id: 'L',
+        name: 'Nhóm L',
+        color: '#2dd4bf',
+        desc: '2 góc vàng chéo nhau trên mặt trên',
+        pattern: {
+          top: [1,0,0, 0,0,0, 0,0,1],
+          sides: { t:[0,0,1], r:[0,0,0], b:[0,0,0], l:[0,0,1] }
+        },
+        cases: [
+          {
+            id: 37,
+            alg: "U' F' r U r' U' r' F r",
+            verbal: "Trên ngược – Trước ngược – Phải 2 lớp (r) – Trên – Phải 2 lớp (r) ngược – Trên ngược – Phải 2 lớp (r) ngược – Trước – Phải 2 lớp (r)",
+            top: ['#facc15','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#facc15'],
+            sides: { t:['#f97316','#2d3340','#facc15'], r:['#ef4444','#2d3340','#f97316'], b:['#ef4444','#2d3340','#22c55e'], l:['#3b82f6','#2d3340','#facc15'] }
+          },
+          {
+            id: 38,
+            alg: "U2 F R' F' R U R U' R'",
+            verbal: "Trên 180° – Trước – Phải ngược – Trước ngược – Phải – Trên – Phải – Trên ngược – Phải ngược",
+            top: ['#facc15','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#facc15'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#f97316','#2d3340','#22c55e'], b:['#f97316','#2d3340','#ef4444'], l:['#ef4444','#2d3340','#facc15'] }
+          },
+          {
+            id: 39,
+            alg: "R U2 R' U' R U R' U' R U R' U' R U' R'",
+            verbal: "Phải – Trên 180° – Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trên ngược – Phải – Trên ngược – Phải ngược",
+            top: ['#facc15','#2d3340','#f97316', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#facc15'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#3b82f6','#2d3340','#f97316'], b:['#ef4444','#2d3340','#22c55e'], l:['#ef4444','#2d3340','#facc15'] }
+          },
+          {
+            id: 40,
+            alg: "U2 R U2 R D R' U2 R D' R2",
+            verbal: "Trên 180° – Phải – Trên 180° – Phải – Dưới – Phải ngược – Trên 180° – Phải – Dưới ngược – Phải 180°",
+            top: ['#facc15','#2d3340','#3b82f6', '#2d3340','#2d3340','#2d3340', '#3b82f6','#2d3340','#facc15'],
+            sides: { t:['#ef4444','#2d3340','#facc15'], r:['#ef4444','#2d3340','#f97316'], b:['#f97316','#2d3340','#22c55e'], l:['#22c55e','#2d3340','#facc15'] }
+          },
+          {
+            id: 41,
+            alg: "R' U' R U R' F' R U R' U' R' F R2",
+            verbal: "Phải ngược – Trên ngược – Phải – Trên – Phải ngược – Trước ngược – Phải – Trên – Phải ngược – Trên ngược – Phải ngược – Trước – Phải 180°",
+            top: ['#facc15','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#ef4444','#2d3340','#facc15'],
+            sides: { t:['#ef4444','#2d3340','#facc15'], r:['#f97316','#2d3340','#3b82f6'], b:['#3b82f6','#2d3340','#f97316'], l:['#22c55e','#2d3340','#facc15'] }
+          },
+          {
+            id: 42,
+            alg: "U R' U2 R' D' R U2 R' D R2",
+            verbal: "Trên – Phải ngược – Trên 180° – Phải ngược – Dưới ngược – Phải – Trên 180° – Phải ngược – Dưới – Phải 180°",
+            top: ['#facc15','#2d3340','#22c55e', '#2d3340','#2d3340','#2d3340', '#22c55e','#2d3340','#facc15'],
+            sides: { t:['#3b82f6','#2d3340','#facc15'], r:['#f97316','#2d3340','#3b82f6'], b:['#ef4444','#2d3340','#f97316'], l:['#ef4444','#2d3340','#facc15'] }
+          }
+        ]
+      }
+    ];
+
+    // 11 trường hợp EO (LSE) đã kiểm chứng mô phỏng 100%
+    const EO_CASES = [
+      {
+        id: 1,
+        edges: 'UF UL UR DF',
+        alg: "M U M",
+        verbal: "3/1 (F): Lớp giữa (M) – Trên – Lớp giữa (M) [giải thẳng về 0 cạnh xấu]"
+      },
+      {
+        id: 2,
+        edges: 'UB UL UR DF',
+        alg: "U2 M U M",
+        verbal: "3/1 (B): Trên 180° – Lớp giữa (M) – Trên – Lớp giữa (M) [giải thẳng về 0 cạnh xấu]"
+      },
+      {
+        id: 3,
+        edges: 'UF DF',
+        alg: "M' U' M U' -> 3/1F",
+        verbal: "1/1 (F): Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) – Trên ngược -> 3/1 (F)"
+      },
+      {
+        id: 4,
+        edges: 'UB DF',
+        alg: "M U M' U M U' M'",
+        verbal: "1/1 (B): Lớp giữa (M) – Trên – Lớp giữa (M) ngược – Trên – Lớp giữa (M) – Trên ngược – Lớp giữa (M) ngược"
+      },
+      {
+        id: 5,
+        edges: 'DF DB',
+        alg: "M' U' M' U -> 3/1B",
+        verbal: "0/2: Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược – Trên -> 3/1 (B)"
+      },
+      {
+        id: 6,
+        edges: 'UF UB',
+        alg: "M' U M U' M' U' M'",
+        verbal: "2o/0: Lớp giữa (M) ngược – Trên – Lớp giữa (M) – Trên ngược – Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược"
+      },
+      {
+        id: 7,
+        edges: 'UF UB DF DB',
+        alg: "M' U' M' U2 M' U' M'",
+        verbal: "2o/2: Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược – Trên 180° – Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược"
+      },
+      {
+        id: 8,
+        edges: 'UF UL',
+        alg: "M' U' M' U M",
+        verbal: "2a/0: Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược – Trên – Lớp giữa (M)"
+      },
+      {
+        id: 9,
+        edges: 'UF UL DF DB',
+        alg: "M2 U' M' U' M'",
+        verbal: "2a/2: Lớp giữa (M) 180° – Trên ngược – Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược"
+      },
+      {
+        id: 10,
+        edges: 'UF UL UR UB',
+        alg: "M' U2' M' U2' M' U' M'",
+        verbal: "4/0: Lớp giữa (M) ngược – Trên 180° ngược – Lớp giữa (M) ngược – Trên 180° ngược – Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược"
+      },
+      {
+        id: 11,
+        edges: 'UF UL UR UB DF DB',
+        alg: "M' U' M' U2 -> UF DB",
+        verbal: "4/2: Lớp giữa (M) ngược – Trên ngược – Lớp giữa (M) ngược – Trên 180° -> đưa về UF DB (chạy M' U M U M' U' M')"
+      }
+    ];
+
+    const EO_COLOR = '#c084fc';
+
+    // Hàm tạo SVG minh họa góc nhìn từ trên xuống của khối 3x3 (CMLL)
+    function createCubeSVG({ topColors, sidesColors, size = 68 }) {
+      const stroke = '#0b0e17';
+      let topRects = '';
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const idx = r * 3 + c;
+          const x = 14 + c * 22;
+          const y = 14 + r * 22;
+          topRects += `<rect x="${x}" y="${y}" width="20" height="20" rx="3" fill="${topColors[idx]}" stroke="${stroke}" stroke-width="1.2"/>`;
+        }
+      }
+
+      const sT = sidesColors.t;
+      const sR = sidesColors.r;
+      const sB = sidesColors.b;
+      const sL = sidesColors.l;
+
+      let sideRects = '';
+      for (let i = 0; i < 3; i++) {
+        sideRects += `<rect x="${14 + i * 22}" y="4" width="20" height="8" rx="2" fill="${sT[i]}" stroke="${stroke}" stroke-width="1"/>`;
+        sideRects += `<rect x="${14 + i * 22}" y="80" width="20" height="8" rx="2" fill="${sB[i]}" stroke="${stroke}" stroke-width="1"/>`;
+        sideRects += `<rect x="4" y="${14 + i * 22}" width="8" height="20" rx="2" fill="${sL[i]}" stroke="${stroke}" stroke-width="1"/>`;
+        sideRects += `<rect x="80" y="${14 + i * 22}" width="8" height="20" rx="2" fill="${sR[i]}" stroke="${stroke}" stroke-width="1"/>`;
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 92 92" xmlns="http://www.w3.org/2000/svg" class="shrink-0 drop-shadow-md">
+          ${sideRects}
+          ${topRects}
+        </svg>
+      `;
+    }
+
+    // Hàm tạo SVG 3D khối lập phương EO siêu nét chuẩn HD với các cạnh tím phát sáng
+    function createEOSVG(edgesStr, id) {
+      const P = {
+        UF: [0, 1, 1],
+        UB: [0, 1, -1],
+        UL: [-1, 1, 0],
+        UR: [1, 1, 0],
+        DF: [0, -1, 1],
+        DB: [0, -1, -1]
+      };
+      const scale = 23;
+      const cx = 66;
+      const cy = 70;
+      const pt = ([x, y, z]) => `${((x - z) * 0.866 * scale + cx).toFixed(1)},${(((x + z) * 0.5 - y) * scale + cy).toFixed(1)}`;
+      const poly = (pts, fill, extra = '') => `<polygon points="${pts.map(pt).join(' ')}" fill="${fill}" ${extra}/>`;
+
+      let backFaces = '';
+      let frontFaces = '';
+
+      edgesStr.split(' ').forEach(name => {
+        const p = P[name];
+        if (!p) return;
+        p.forEach((v, axis) => {
+          if (!v) return;
+          const [i, j] = [0, 1, 2].filter(k => k !== axis);
+          const quad = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => {
+            const q = [...p];
+            q[axis] = v * 1.5;
+            q[i] += a * 0.44;
+            q[j] += b * 0.44;
+            return q;
+          });
+          if (v > 0) {
+            const fills = ['#9333ea', '#c084fc', '#a855f7'];
+            frontFaces += poly(
+              quad,
+              fills[axis],
+              `stroke="#f5f3ff" stroke-width="1.15" stroke-linejoin="round" filter="url(#eoGlow-${id})"`
+            );
+          } else {
+            backFaces += poly(
+              quad,
+              '#a855f7',
+              'fill-opacity="0.48" stroke="#e9d5ff" stroke-opacity="0.45" stroke-width="0.9" stroke-linejoin="round"'
+            );
+          }
+        });
+      });
+
+      const k = 1.5;
+      const topFace = [[-k, k, -k], [k, k, -k], [k, k, k], [-k, k, k]];
+      const leftFace = [[-k, k, k], [k, k, k], [k, -k, k], [-k, -k, k]];
+      const rightFace = [[k, k, k], [k, k, -k], [k, -k, -k], [k, -k, k]];
+      const shellOutline = [[-k, k, -k], [k, k, -k], [k, -k, -k], [k, -k, k], [-k, -k, k], [-k, k, k]];
+      const line = (a, b, opacity = 0.55) => `<path d="M${pt(a)}L${pt(b)}" stroke="#cbd5e1" stroke-opacity="${opacity}" stroke-width="1.1" fill="none"/>`;
+
+      return `
+        <svg width="112" height="120" viewBox="0 0 132 140" role="img" aria-label="EO ${id}: ${edgesStr}" class="shrink-0">
+          <defs>
+            <filter id="eoGlow-${id}" x="-35%" y="-35%" width="170%" height="170%">
+              <feGaussianBlur stdDeviation="1.8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          ${poly(leftFace, 'rgba(148,163,184,0.14)')}
+          ${poly(rightFace, 'rgba(100,116,139,0.20)')}
+          ${poly(topFace, 'rgba(226,232,240,0.22)')}
+          ${backFaces}
+          ${poly(shellOutline, 'none', 'stroke="#e2e8f0" stroke-opacity="0.72" stroke-width="1.4" stroke-linejoin="round"')}
+          ${line([k, k, k], [-k, k, k], 0.72)}
+          ${line([k, k, k], [k, k, -k], 0.72)}
+          ${line([k, k, k], [k, -k, k], 0.72)}
+          ${frontFaces}
+        </svg>
+      `;
+    }
+
+    // Chuyển mảng pattern 0/1 sang mảng mã màu vàng/xám
+    function mapPatternColors(arr) {
+      return arr.map(v => (v === 1 ? '#facc15' : '#2d3340'));
+    }
+
+    // State
+    let currentView = 'cmll';
+    let activeGroup = 'ALL';
+    let searchQuery = '';
+    let hideVerbal = false;
+    let compactMode = true;
+
+    const filterBar = document.getElementById('filter-bar');
+    const groupsContainer = document.getElementById('groups-container');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const toggleVerbalBtn = document.getElementById('toggle-verbal-btn');
+    const toggleVerbalLabel = document.getElementById('toggle-verbal-label');
+    const toggleCompactBtn = document.getElementById('toggle-compact-btn');
+    const toggleCompactLabel = document.getElementById('toggle-compact-label');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer = null;
+
+    // Hiển thị thông báo toast
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1800);
+    }
+
+    // Hàm sao chép văn bản an toàn trong iFrame
+    function copyAlgorithm(alg, label) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = alg;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(`Đã sao chép ${label}!`);
+      } catch (err) {
+        showToast('Không thể sao chép tự động');
+      }
+    }
+
+    // Render thanh lọc nhóm CMLL
+    function renderFilterBar() {
+      const allCMLLGroups = [BASIC_CMLL_GROUP, ...CMLL_GROUPS];
+      const totalCMLL = allCMLLGroups.reduce((sum, g) => sum + g.cases.length, 0);
+      const buttons = [
+        { id: 'ALL', label: `Tất cả (${totalCMLL})`, color: '#e2e8f0' },
+        ...allCMLLGroups.map(g => ({
+          id: g.id,
+          label: `${g.id === 'Basic' ? 'Cơ bản' : g.id} (${g.cases.length})`,
+          color: g.color
+        }))
+      ];
+
+      filterBar.innerHTML = buttons.map(btn => {
+        const isActive = activeGroup === btn.id;
+        return `
+          <button
+            type="button"
+            data-group="${btn.id}"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer flex items-center gap-1.5 ${
+              isActive
+                ? 'bg-white/15 text-white border-white/30 shadow-sm'
+                : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white'
+            }"
+            style="${isActive && btn.id !== 'ALL' ? `border-color:${btn.color}; box-shadow: 0 0 12px -3px ${btn.color}80;` : ''}"
+          >
+            ${btn.id !== 'ALL' ? `<span class="w-2 h-2 rounded-full" style="background:${btn.color}"></span>` : ''}
+            ${btn.label}
+          </button>
+        `;
+      }).join('');
+
+      filterBar.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+          activeGroup = button.dataset.group;
+          renderFilterBar();
+          renderContent();
+        });
+      });
+    }
+
+    // Render nội dung tab EO (11 trường hợp)
+    function renderEO(q) {
+      const list = EO_CASES.filter(c => {
+        if (!q) return true;
+        return (
+          String(c.id) === q ||
+          `eo ${c.id}`.includes(q) ||
+          `eo${c.id}`.includes(q) ||
+          c.alg.toLowerCase().includes(q) ||
+          c.verbal.toLowerCase().includes(q) ||
+          c.edges.toLowerCase().includes(q)
+        );
+      });
+
+      if (!list.length) return { html: '', count: 0 };
+
+      const cardsHTML = list.map(c => `
+        <article
+          class="case-card glass-card rounded-2xl p-4 flex flex-col gap-3"
+          style="--group-color: ${EO_COLOR}99;"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-lg bg-purple-500/20 text-purple-200 border border-purple-400/30">EO ${c.id}</span>
+              <span class="text-[11px] font-medium text-slate-400 truncate">${c.edges.replace(/ /g, ' • ')}</span>
+            </div>
+            <button
+              type="button"
+              data-alg="${c.alg.replace(/"/g, '&quot;')}"
+              data-label="EO ${c.id}"
+              class="eo-copy shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/40 text-slate-300 hover:text-white transition flex items-center gap-1 cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="eo-cube-wrap p-1.5 rounded-xl shrink-0 flex items-center justify-center">
+              ${createEOSVG(c.edges, c.id)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="case-alg font-mono text-sm font-semibold text-white leading-relaxed break-words tracking-wide bg-black/30 px-3 py-2.5 rounded-xl border border-white/5">
+                ${c.alg}
+              </div>
+            </div>
+          </div>
+
+          <div class="case-verbal ${hideVerbal ? 'hidden' : ''} pt-2.5 border-t border-white/10 text-xs text-slate-400 leading-relaxed">
+            <span class="font-semibold text-purple-300">Đọc:</span> ${c.verbal}
+          </div>
+        </article>
+      `).join('');
+
+      return {
+        count: list.length,
+        html: `
+          <section id="section-EO" class="scroll-mt-6 md:scroll-mt-48">
+            <div class="group-header mb-5 p-4 rounded-2xl bg-gradient-to-r from-purple-500/15 via-violet-500/10 to-sky-500/10 border border-purple-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-extrabold tracking-tight text-purple-300">EO (Edge Orientation) — 11 Trường Hợp LSE</h2>
+                <p class="text-xs text-slate-300/90 mt-1">Hình lập phương 3D vẽ nét chuẩn HD. Công thức EO cập nhật từ <span class="text-white font-medium">rouxmethodvn/lse/eo</span>. Ô tím sáng là cạnh cần định hướng (mặt trước bên trái, mặt phải bên phải). <span class="text-purple-200 font-medium">y2:</span> là xoay cả khối 180° quanh trục dọc trước khi làm phần sau.</p>
+              </div>
+              <span class="shrink-0 self-start sm:self-center text-xs font-semibold px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/40">
+                ${list.length} cases EO
+              </span>
+            </div>
+            <div class="case-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${cardsHTML}
+            </div>
+          </section>
+        `
+      };
+    }
+
+    // Render nội dung tab CMLL (7 Cơ bản + 42 CMLL chuẩn)
+    function renderCMLL(q) {
+      let count = 0;
+      const html = [BASIC_CMLL_GROUP, ...CMLL_GROUPS].map(group => {
+        if (activeGroup !== 'ALL' && activeGroup !== group.id) return '';
+
+        const filteredCases = group.cases.filter(c => {
+          if (!q) return true;
+          return (
+            String(c.id) === q ||
+            `#${c.id}`.includes(q) ||
+            group.id.toLowerCase().includes(q) ||
+            group.name.toLowerCase().includes(q) ||
+            c.alg.toLowerCase().includes(q)
+          );
+        });
+
+        if (filteredCases.length === 0) return '';
+        count += filteredCases.length;
+
+        const groupSVG = createCubeSVG({
+          topColors: mapPatternColors(group.pattern.top),
+          sidesColors: {
+            t: mapPatternColors(group.pattern.sides.t),
+            r: mapPatternColors(group.pattern.sides.r),
+            b: mapPatternColors(group.pattern.sides.b),
+            l: mapPatternColors(group.pattern.sides.l),
+          },
+          size: 54
+        });
+
+        const cardsHTML = filteredCases.map(c => {
+          const caseSVG = createCubeSVG({
+            topColors: c.top,
+            sidesColors: c.sides,
+            size: 66
+          });
+
+          return `
+            <article
+              class="case-card glass-card rounded-2xl p-4 flex flex-col gap-3"
+              style="--group-color: ${group.color}88;"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-lg bg-white/10 text-white">#${c.id}</span>
+                  <span
+                    class="text-[11px] font-semibold px-2 py-0.5 rounded-full border"
+                    style="color:${group.color}; border-color:${group.color}55; background:${group.color}18;"
+                  >
+                    ${group.id}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-alg="${c.alg.replace(/"/g, '&quot;')}"
+                  data-label="case #${c.id}"
+                  class="cmll-copy px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition flex items-center gap-1 cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  Copy
+                </button>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="p-1.5 rounded-xl bg-black/35 border border-white/5 shrink-0">
+                  ${caseSVG}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="case-alg font-mono text-sm font-semibold text-white leading-relaxed break-words tracking-wide">
+                    ${c.alg}
+                  </div>
+                </div>
+              </div>
+
+              <div class="case-verbal ${hideVerbal ? 'hidden' : ''} pt-2.5 border-t border-white/10 text-xs text-slate-400 leading-relaxed">
+                <span class="font-semibold text-slate-300">Đọc:</span> ${c.verbal}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section id="group-${group.id}" class="scroll-mt-6 md:scroll-mt-48">
+            <div class="group-header flex items-center justify-between flex-wrap gap-3 mb-4 pb-3 border-b border-white/10">
+              <div class="flex items-center gap-3.5">
+                <div class="p-1.5 rounded-xl bg-black/40 border" style="border-color:${group.color}55">
+                  ${groupSVG}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2.5">
+                    <h2 class="text-xl font-extrabold tracking-tight" style="color:${group.color}">
+                      ${group.name}
+                    </h2>
+                    <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-white/10 text-slate-200">
+                      ${filteredCases.length} ${filteredCases.length > 1 ? 'cases' : 'case'}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5">${group.desc}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${cardsHTML}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      return { html, count };
+    }
+
+    // Render theo tab hiện tại
+    function renderContent() {
+      const q = searchQuery.trim().toLowerCase();
+      const result = currentView === 'eo' ? renderEO(q) : renderCMLL(q);
+      groupsContainer.innerHTML = result.html;
+
+      groupsContainer.querySelectorAll('.cmll-copy, .eo-copy').forEach(btn => {
+        btn.addEventListener('click', () => copyAlgorithm(btn.dataset.alg, btn.dataset.label));
+      });
+
+      emptyState.classList.toggle('hidden', result.count > 0);
+    }
+
+    // Chuyển đổi giữa 2 tab CMLL (42) và EO (11)
+    function setView(v) {
+      currentView = v;
+      document.querySelectorAll('.view-tab').forEach(b => {
+        const isActive = b.dataset.view === v;
+        b.setAttribute('aria-selected', String(isActive));
+        if (isActive && v === 'cmll') {
+          b.className = 'view-tab py-2.5 px-4 rounded-xl text-sm font-bold border transition-all cursor-pointer flex items-center justify-center gap-2 bg-sky-500/20 border-sky-400/60 text-white shadow-lg shadow-sky-900/20';
+        } else if (isActive && v === 'eo') {
+          b.className = 'view-tab py-2.5 px-4 rounded-xl text-sm font-bold border transition-all cursor-pointer flex items-center justify-center gap-2 bg-purple-500/20 border-purple-400/60 text-white shadow-lg shadow-purple-900/20';
+        } else {
+          b.className = 'view-tab py-2.5 px-4 rounded-xl text-sm font-bold border transition-all cursor-pointer flex items-center justify-center gap-2 bg-white/5 border-white/10 text-slate-400 hover:text-white hover:bg-white/10';
+        }
+      });
+
+      filterBar.style.display = v === 'eo' ? 'none' : '';
+      searchInput.placeholder = v === 'eo' ? 'Tìm EO (1-11), cạnh, alg...' : 'Tìm CB1-CB7, STT (1-42), nhóm, alg...';
+      searchQuery = '';
+      searchInput.value = '';
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Gắn sự kiện cho 2 tab
+    document.querySelectorAll('.view-tab').forEach(b => {
+      b.addEventListener('click', () => {
+        history.replaceState(null, '', '#' + b.dataset.view);
+        setView(b.dataset.view);
+      });
+    });
+
+    // Sự kiện tìm kiếm
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderContent();
+    });
+
+    // Sự kiện ẩn/hiện đọc bằng lời
+    toggleVerbalBtn.addEventListener('click', () => {
+      hideVerbal = !hideVerbal;
+      toggleVerbalLabel.textContent = hideVerbal ? 'Hiện đọc lời' : 'Ẩn đọc lời';
+      renderContent();
+    });
+
+    // Sự kiện chuyển chế độ Gọn (Desk Mat Print)
+    toggleCompactBtn.addEventListener('click', () => {
+      compactMode = !compactMode;
+      document.body.classList.toggle('compact-mode', compactMode);
+      toggleCompactLabel.textContent = compactMode ? 'Chế độ Đầy đủ' : 'Chế độ Gọn';
+      showToast(compactMode ? 'Đã bật chế độ Gọn (Desk Mat Print)' : 'Đã bật chế độ Đầy đủ');
+    });
+
+    // Khởi tạo ban đầu
+    renderFilterBar();
+    setView(location.hash === '#eo' ? 'eo' : 'cmll');
+  </script>
+</body>
+</html>
